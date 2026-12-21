@@ -3,6 +3,7 @@
 [![Build](https://github.com/joelromanpr/jetpack-charts/actions/workflows/verify.yml/badge.svg)](https://github.com/joelromanpr/jetpack-charts/actions/workflows/verify.yml)
 [![Maven Central 2.0.0](https://img.shields.io/badge/Maven_Central-2.0.0-0d9488)](https://central.sonatype.com/artifact/io.github.joelromanpr.charts/charts-compose/2.0.0)
 [![Apache 2.0](https://img.shields.io/badge/license-Apache_2.0-blue)](LICENSE)
+[![Sponsor on GitHub](https://img.shields.io/badge/Sponsor-30363D?logo=githubsponsors&logoColor=EA4AAA)](https://github.com/sponsors/joelromanpr)
 
 Compose charts for markets, portfolios, and commerce. Apache 2.0 · Android 6.0+ · Kotlin · Light and dark themes.
 
@@ -99,3 +100,9 @@ python3 scripts/check-device-results.py
 ```
 
 Python 3 verifies executed device tests. Run `sample` for the interactive gallery and simulated live feed. See [contributing](CONTRIBUTING.md) and the compact [release checklist](docs/RELEASING.md).
+
+## Sponsorship
+
+Your support helps me test panning and zooming with live data on older Android devices and add examples to the [chart gallery](https://joelromanpr.github.io/jetpack-charts/examples/).
+
+**[Sponsor monthly](https://github.com/sponsors/joelromanpr)** · [Give once](https://github.com/sponsors/joelromanpr?frequency=one-time)
