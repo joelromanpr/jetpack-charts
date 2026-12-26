@@ -15,4 +15,4 @@ Keep Android rendering in `charts-compose` and numeric algorithms in `charts-cor
 
 By contributing, you agree to license your contribution under Apache-2.0.
 
-For documentation, use Node 22.12+: `cd docs/site && npm ci && npm run check && npm run build`. `npm run dev` starts the local site. Markdown guides live in `src/content/docs`; builds validate local links and generate search. Main deployments use GitHub Pages. See the [contribution guide](https://joelromanpr.github.io/jetpack-charts/community/contributing/).
+For documentation, use Node 22.23.4+: `cd docs/site && npm ci && npm run check && npm run build`. `npm run dev` starts the local site. Markdown guides live in `src/content/docs`; builds validate local links and generate search. Main deployments use GitHub Pages. See the [contribution guide](https://joelromanpr.github.io/jetpack-charts/community/contributing/).

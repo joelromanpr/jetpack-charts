@@ -1,0 +1,70 @@
+name: Review or publish staged release
+
+on:
+  workflow_dispatch:
+    inputs:
+      stage_run:
+        description: Successful Stage release run ID for this tag
+        required: true
+        type: string
+      deployment:
+        description: Central deployment ID from that run
+        required: true
+        type: string
+      publish:
+        description: Publish the reviewed deployment to Maven Central
+        default: false
+        type: boolean
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: maven-central-release
+  cancel-in-progress: false
+
+jobs:
+  central:
+    if: github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    environment: maven-central
+    env:
+      DEPLOYMENT: ${{ inputs.deployment }}
+    steps:
+      - name: Match the successful staging run to the tag, commit and deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STAGE_RUN: ${{ inputs.stage_run }}
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_REF_NAME" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          [[ "$STAGE_RUN" =~ ^[0-9]+$ && "$DEPLOYMENT" =~ ^[0-9a-f-]{36}$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$STAGE_RUN" |
+            jq -e '.path == ".github/workflows/release.yml" and .conclusion == "success" and
+              .head_sha == env.GITHUB_SHA and .head_branch == env.GITHUB_REF_NAME'
+          gh run view "$STAGE_RUN" -R "$GITHUB_REPOSITORY" --log |
+            grep -F "Uploaded bundle to Central Portal as USER_MANAGED, deployment id: $DEPLOYMENT"
+      - name: Verify both Central coordinates before optional publication
+        env:
+          CENTRAL_USER: ${{ secrets.MAVEN_CENTRAL_USERNAME }}
+          CENTRAL_PASSWORD: ${{ secrets.MAVEN_CENTRAL_PASSWORD }}
+          PUBLISH: ${{ inputs.publish }}
+        run: |
+          set -euo pipefail
+          token=$(printf '%s:%s' "$CENTRAL_USER" "$CENTRAL_PASSWORD" | base64 -w0)
+          echo "::add-mask::$token"
+          api=https://central.sonatype.com/api/v1/publisher
+          central() {
+            curl --fail --silent --show-error --request POST --header "Authorization: Bearer $token" "$api/$1"
+          }
+          central "status?id=$DEPLOYMENT" | tee status.json
+          jq -e --arg version "${GITHUB_REF_NAME#v}" '
+            .deploymentId == env.DEPLOYMENT and .deploymentState == "VALIDATED" and
+            (.errors | length) == 0 and (.purls | sort) == [
+              "pkg:maven/io.github.joelromanpr.charts/charts-compose@\($version)",
+              "pkg:maven/io.github.joelromanpr.charts/charts-core@\($version)"
+            ]' status.json
+          if [[ "$PUBLISH" == true ]]; then
+            central "deployment/$DEPLOYMENT"
+          fi

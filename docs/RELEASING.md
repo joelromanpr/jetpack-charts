@@ -10,6 +10,8 @@ The initial release is **2.0.0**. Use semantic versioning: patches fix behavior,
 
 Maven group: `io.github.joelromanpr.charts`, under the account's verified namespace. Kotlin packages: `com.joelromanpr.charts`. Artifacts: `charts-core` and `charts-compose`.
 
+For review through the Central Portal API, dispatch **Review or publish staged release** on the same tag with the successful staging run ID and its deployment ID. Leave `publish` off to inspect validation, both coordinates, and any warnings. After review, repeat with `publish` enabled. Compare the public files against the ten SHA-256 hashes in the staging log.
+
 For local review, run `./gradlew stageRelease`. This creates an unsigned bundle under ignored `outputs/releases/`. For a manual release, build and sign from the frozen tag, then upload a [Maven-layout bundle](https://central.sonatype.org/publish/publish-portal-upload/) containing binaries, sources, documentation, metadata, signatures, and checksums. Central validation and a public consumer build are still required.
 
 After cutting the release tag, advance `VERSION_NAME` to the next `-SNAPSHOT` on `main`; publication uses the frozen tag. Continue through short-lived branches and pull requests.

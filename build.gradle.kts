@@ -59,7 +59,10 @@ tasks.register<Zip>("stageRelease") {
         val coordinatePath = "${project.group.toString().replace('.', '/')}/$module/${project.version}"
         from(project(module).layout.buildDirectory.dir("libs")) {
             into(coordinatePath)
-            if (module == "charts-core") include("$module-${project.version}*.jar") else include("$module-${project.version}-javadoc.jar")
+            include("$module-${project.version}-javadoc.jar")
+            if (module == "charts-core") {
+                include("$module-${project.version}.jar", "$module-${project.version}-sources.jar")
+            }
         }
         from(project(module).layout.buildDirectory.dir("publications/maven")) {
             into(coordinatePath)
@@ -70,7 +73,7 @@ tasks.register<Zip>("stageRelease") {
     }
     from(project(":charts-compose").layout.buildDirectory.dir("outputs/aar")) {
         into("${project.group.toString().replace('.', '/')}/charts-compose/${project.version}")
-        include("*-release.aar")
+        include("charts-compose-release.aar")
         rename("charts-compose-release.aar", "charts-compose-${project.version}.aar")
     }
     from(providers.provider { project(":charts-compose").tasks.named("sourceReleaseJar").get().outputs.files }) {

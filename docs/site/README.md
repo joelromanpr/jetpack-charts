@@ -1,6 +1,6 @@
 # Documentation site
 
-Use Node 22.12+ and `npm ci`. `npm run dev` starts the site; `npm run check && npm run build` validates types, pages, assets, and local links. Build output is static HTML with a Pagefind search index. Main deploys to GitHub Pages through `docs.yml`.
+Use Node 22.23.4+ and `npm ci`. `npm run dev` starts the site; `npm run check && npm run build` validates types, pages, assets, and local links. Build output is static HTML with a Pagefind search index. Main deploys to GitHub Pages through `docs.yml`.
 
 Guides live in `src/content/docs`. Native sample screenshots live in `public/images`; the browser explorer is illustrative and uses synthetic data. Keep installation examples on the published version while `main` advances to its next snapshot.
 

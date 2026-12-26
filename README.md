@@ -91,7 +91,7 @@ The renderer caches paths, limits dense geometry, and selects from the original 
 
 Open this project in Android Studio, or use JDK 17 and the checked-in Gradle wrapper:
 
-`main` targets 2.1.0-SNAPSHOT with Kotlin 2.4.20, Compose BOM 2026.09.00, AGP 9.4.1, Gradle 9.8, and compile SDK 37. The Android API 23 minimum stays intact; published 2.0.0 artifacts are immutable.
+The build uses Kotlin 2.4.21, Compose BOM 2026.09.00, AGP 9.5.0, Gradle 9.9.3, and compile SDK 37. The Android minimum stays at API 23.
 
 ```sh
 ./gradlew :charts-core:test :charts-compose:lintRelease :sample:assembleDebug apiCheck
