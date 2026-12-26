@@ -10,7 +10,7 @@ android {
         applicationId = "com.joelromanpr.charts.sample"
         minSdk = 23
         targetSdk = 37
-        versionCode = 20000
+        versionCode = 20001
         versionName = providers.gradleProperty("VERSION_NAME").get()
     }
     buildFeatures { compose = true; buildConfig = true }

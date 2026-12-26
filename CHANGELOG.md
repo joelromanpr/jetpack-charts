@@ -2,9 +2,13 @@
 
 ## 2.1.0 — Unreleased
 
-- Kotlin 2.4.20, Compose BOM 2026.09.00, AGP 9.4.1, Gradle 9.8, and compile SDK 37; Android API 23 minimum retained.
-- Kotlin's generated `ChartAxes()` constructor is available to Java callers; existing signatures stay compatible.
-- Preserve API checks with AGP's built-in Kotlin and correct the keyboard Home action.
+- Expose the no-argument `ChartAxes()` constructor to Java callers.
+
+## 2.0.1 — 2026-12-26
+
+- Fix the Home key shortcut for resetting the chart viewport and selection.
+- Update to Kotlin 2.4.21 and Compose BOM 2026.09.00. Android builds require compile SDK 37 or later. The minimum stays at API 23.
+- Keep the 2.0.0 public API and verify it with AGP 9.5.0 and Gradle 9.9.3.
 - Searchable documentation, compiled integration recipes, and native sample screenshots.
 
 ## 2.0.0

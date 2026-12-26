@@ -100,13 +100,16 @@ public data class ChartAxes(
     public val rightYFormatter: AxisFormatter = yFormatter,
     public val rightYAxisWidth: Dp = 58.dp,
 ) {
+    // Keep Kotlin 2.4 from exposing a Java no-arg constructor until 2.1.0.
+    private constructor() : this(showX = true)
+
     init {
         require(tickCount in 2..12) { "Tick count must be between 2 and 12." }
         require(yAxisWidth >= 0.dp && xAxisHeight >= 0.dp && rightYAxisWidth >= 0.dp) { "Axis sizes cannot be negative." }
     }
 
     public companion object {
-        public val Default: ChartAxes = ChartAxes()
+        public val Default: ChartAxes = ChartAxes(showX = true)
         public val Hidden: ChartAxes = ChartAxes(showX = false, showY = false, showGrid = false, showRightY = false)
     }
 }
